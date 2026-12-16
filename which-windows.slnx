@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WhichWindows/WhichWindows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WhichWindows.Tests/WhichWindows.Tests.csproj" />
+  </Folder>
+</Solution>

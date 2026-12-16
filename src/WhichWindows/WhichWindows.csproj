@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- which-windows: which Windows a setup USB drive, DVD or ISO installs, from the list of images in its install.wim
+       or install.esd. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>which-windows</AssemblyName>
+    <RootNamespace>Strongthium.WhichWindows</RootNamespace>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <ApplicationIcon>Assets\which-windows.ico</ApplicationIcon>
+    <Description>Which Windows a setup USB drive, DVD or ISO installs</Description>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <!-- The runtime isn't inside it: the .NET 10 Runtime (or a later one) on the computer runs it. -->
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <!-- A release is the one program: no debug symbols beside it. -->
+  <Target Name="LeaveOut" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="which-windows.Tests" />
+  </ItemGroup>
+</Project>

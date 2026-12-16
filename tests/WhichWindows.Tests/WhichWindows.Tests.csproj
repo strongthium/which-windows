@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The tests of which-windows: WIM headers and their XML made here byte by byte, the build numbers of every release,
+       the report, and the updater with GitHub's answers made up. They need no setup media and no network. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>which-windows.Tests</AssemblyName>
+    <RootNamespace>Strongthium.WhichWindows.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\WhichWindows\WhichWindows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>
