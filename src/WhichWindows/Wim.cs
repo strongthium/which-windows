@@ -43,6 +43,10 @@ public sealed record WimFile
     public bool Solid { get; init; }
     public int Part { get; init; } = 1;
     public int Parts { get; init; } = 1;
+    /// <summary>A split WIM's parts that are there, beside this one, by file name: install.swm, install2.swm...</summary>
+    public IReadOnlyList<string> PartFiles { get; init; } = [];
+    /// <summary>The size of all of them together.</summary>
+    public long TotalLength { get; init; }
     public int BootIndex { get; init; }
     public IReadOnlyList<WimImage> Images { get; init; } = [];
 }

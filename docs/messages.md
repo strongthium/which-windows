@@ -35,6 +35,7 @@ What `which-windows` says when it finds no setup, or setup that can't be read, o
 | | |
 |---|---|
 | **install.wim is exactly 4 GB less a byte: it was cut short when copied to a FAT32 drive, and Setup will fail when it gets there.** | FAT32 can't hold a file bigger than 4 GB, and some ways of copying cut the file there rather than refuse. The drive starts Setup but fails when it installs. Make the drive again with the Media Creation Tool, which keeps the file small as an ESD, or with a tool that splits `install.wim` into `install.swm` files |
+| **It's split in ... parts and ... is missing: Setup will fail when it gets there.** | The first part of a split set says how many parts there are, and one of them isn't beside it. Copy it again, or make the drive again |
 
 ## About and updates
 

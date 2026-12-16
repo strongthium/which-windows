@@ -40,8 +40,8 @@ The revision, the number after the build, is how up to date it is: each month's 
 drives of 24H2 can still be months apart. The images' date says when they were last changed, which is about when that
 month's update went into them.
 
-It warns of what would make Setup fail: an `install.wim` cut at 4 GB when it was copied to a FAT32 drive, a file cut
-short or still being copied, and the old encrypted ESD downloads, which can't be read.
+It warns of what would make Setup fail: an `install.wim` cut at 4 GB when it was copied to a FAT32 drive, a part of a
+split set missing, a file cut short or still being copied, and the old encrypted ESD downloads, which can't be read.
 
 ## Using it
 

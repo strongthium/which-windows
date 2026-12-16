@@ -48,6 +48,7 @@ which-windows E: --json > usb.json
 | `compression` | `LZMS`, `LZX`, `XPRESS`, `XPRESS Huffman` or `none` |
 | `esd` | Whether it's an ESD: solid LZMS |
 | `part`, `parts` | Which part it is of a split set (`install.swm`, `install2.swm`...), and how many there are |
+| `partFiles`, `totalLength` | A split set's parts that are there, by name, and the size of them all. Only for a split set read from its folder |
 | `images` | Its images, as below |
 
 ## An image

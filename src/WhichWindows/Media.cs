@@ -137,6 +137,7 @@ public static class Media
                 problems.Add($"{name} is exactly 4 GB less a byte: it was cut short when copied to a FAT32 drive, and Setup will fail when it gets there.");
             install = ReadWim(file, out var problem);
             if (problem is not null) problems.Add(problem);
+            if (install is { Parts: > 1 }) install = WithParts(install, problems);
             break;
         }
 
@@ -167,6 +168,32 @@ public static class Media
             HasProductKeyFile = File.Exists(Path.Combine(path, "pid.txt")),
             Problems = problems,
         };
+    }
+
+    /// <summary>A split WIM's other parts, which Setup looks for beside the first as install2.swm, install3.swm...
+    /// The Media Creation Tool splits its ESD so, to keep each part under FAT32's 4 GB.</summary>
+    internal static WimFile WithParts(WimFile first, List<string> problems)
+    {
+        var folder = Path.GetDirectoryName(first.Path) ?? "";
+        var stem = Path.GetFileNameWithoutExtension(first.Path);
+        var extension = Path.GetExtension(first.Path);
+        var names = new List<string> { Path.GetFileName(first.Path) };
+        var total = first.Length;
+        var missing = new List<string>();
+        for (var part = 2; part <= first.Parts; part++)
+        {
+            var name = $"{stem}{part}{extension}";
+            var path = Path.Combine(folder, name);
+            if (File.Exists(path))
+            {
+                names.Add(name);
+                total += new FileInfo(path).Length;
+            }
+            else missing.Add(name);
+        }
+        if (missing.Count > 0)
+            problems.Add($"It's split in {first.Parts} parts and {string.Join(" and ", missing)} {(missing.Count == 1 ? "is" : "are")} missing: Setup will fail when it gets there.");
+        return first with { PartFiles = names, TotalLength = total };
     }
 
     private static WimFile? ReadWim(string file, out string? problem)

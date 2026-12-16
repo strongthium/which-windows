@@ -96,9 +96,19 @@ public static class Report
 
         if (source.Install is { } install)
         {
-            var file = new List<string> { RelativeTo(media.Root, install.Path), Size(install.Length) };
+            var file = new List<string>();
+            if (install.PartFiles.Count > 1)
+            {
+                file.Add(RelativeTo(media.Root, install.Path) + string.Concat(install.PartFiles.Skip(1).Select(part => $" + {part}")));
+                file.Add($"{Size(install.TotalLength)} in {install.Parts} parts");
+            }
+            else
+            {
+                file.Add(RelativeTo(media.Root, install.Path));
+                file.Add(Size(install.Length));
+                if (install.Parts > 1) file.Add($"part {install.Part} of {install.Parts}");
+            }
             file.Add(install.Solid ? $"ESD ({install.Compression}, solid)" : $"WIM ({install.Compression})");
-            if (install.Parts > 1) file.Add($"part {install.Part} of {install.Parts}");
             if (install.FileDate != default) file.Add($"file dated {Day(install.FileDate.ToLocalTime())}");
             details.Add(("File", string.Join(", ", file)));
         }
@@ -186,6 +196,8 @@ public static class Report
         Esd = wim.Solid,
         wim.Part,
         wim.Parts,
+        PartFiles = wim.PartFiles.Count > 1 ? wim.PartFiles : null,
+        TotalLength = wim.PartFiles.Count > 1 ? wim.TotalLength : (long?)null,
         Images = wim.Images.Select(image => new
         {
             image.Index,

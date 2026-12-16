@@ -98,6 +98,34 @@ public sealed class WimTests : IDisposable
     }
 
     [Fact]
+    public void A_split_esd_is_shown_with_every_part()
+    {
+        var image = ImageXml(1, "Windows 11 Pro", "Professional", 26200, 7623);
+        var first = Save(@"sources\install.swm", MakeWim(image, version: 0x0E00, flags: 0x00080002 | 0x8, part: 1, parts: 2));
+        var second = Save(@"sources\install2.swm", MakeWim(image, version: 0x0E00, flags: 0x00080002 | 0x8, part: 2, parts: 2));
+
+        var report = Media.Inspect(folder);
+
+        var install = Assert.Single(report.Sources).Install!;
+        Assert.Equal(["install.swm", "install2.swm"], install.PartFiles);
+        Assert.Equal(new FileInfo(first).Length + new FileInfo(second).Length, install.TotalLength);
+        Assert.Empty(report.Sources[0].Problems);
+        var text = Report.ToText([report]);
+        Assert.Contains(@"sources\install.swm + install2.swm, ", text);
+        Assert.Contains(" in 2 parts, ESD (LZMS, solid)", text);
+    }
+
+    [Fact]
+    public void A_missing_part_is_a_problem()
+    {
+        Save(@"sources\install.swm", MakeWim(ImageXml(1, "Windows 11 Pro", "Professional", 26200, 7623), flags: 0x00040002 | 0x8, part: 1, parts: 3));
+        Save(@"sources\install2.swm", MakeWim(ImageXml(1, "Windows 11 Pro", "Professional", 26200, 7623), flags: 0x00040002 | 0x8, part: 2, parts: 3));
+
+        var problem = Assert.Single(Assert.Single(Media.Inspect(folder).Sources).Problems);
+        Assert.Contains("install3.swm is missing", problem);
+    }
+
+    [Fact]
     public void A_file_cut_short_is_said_to_be()
     {
         var whole = MakeWim(ImageXml(1, "Windows 11 Pro", "Professional", 26100, 1));

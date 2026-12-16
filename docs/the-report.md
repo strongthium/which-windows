@@ -42,7 +42,7 @@ processor, as on a drive put together by hand, there's a line for each.
 | **Editions** | How many there are to choose from |
 | **Setup** | `setup.exe`'s version, and, from `sources\idwbinfo.txt`, the branch it was built from (`ge_release` is 24H2's) and the day it was compiled. Setup's own file stays at the version's first build (26100.1) while the images are updated |
 | **boot.wim** | The last image in `boot.wim`, which is Windows Setup itself, and its build. Setup that has been updated shows the same revision as the images |
-| **File** | The install file, its size, whether it's an ESD (solid LZMS, as the Media Creation Tool and Microsoft's downloads make them) or a WIM (LZX or XPRESS, as on Microsoft's ISOs), which part it is of a split set, and the date of the file on the drive, which is usually when the drive was made |
+| **File** | The install file, its size, whether it's an ESD (solid LZMS, as the Media Creation Tool and Microsoft's downloads make them) or a WIM (LZX or XPRESS, as on Microsoft's ISOs), and the date of the file on the drive, which is usually when the drive was made. The Media Creation Tool splits its ESD in parts to keep each under FAT32's 4 GB: then every part is listed, `install.swm + install2.swm`, with the size of them all |
 | **ei.cfg** | Shown only when there is one: the edition it makes Setup install without asking which |
 | **pid.txt** | Shown only when there is one: a product key for Setup to use. The key itself isn't shown |
 
